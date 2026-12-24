@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alaric · 霧裡的花園</title>
+<meta name="description" content="A misty personal website that opens on a hedge-lined lawn avenue leading to a manor house, drawn in one-point perspective. Scrolling walks you down the avenue as the fog clears, then moves on to a quiet night skyline section. A dreamy, atmospheric personal home page, like a poster or a mood board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eee8,#0e1712);--ink:light-dark(#1d2a22,#dfe8e1);--soft:light-dark(#5b6d61,#9fb3a5);--hedge:light-dark(#2f5a3c,#1e3a27);--hedge2:light-dark(#24492f,#16301f);--lawn:light-dark(#6f9a56,#3d5d33);--sky:light-dark(#dfe6e4,#1b2622);--brick:light-dark(#9a4b3a,#6e3a2f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Serif TC",serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond","Noto Serif TC",serif;font-weight:500;line-height:1.05;margin:0}
+nav{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,48px);z-index:5;font-family:"Cormorant Garamond",serif;font-size:20px}
+nav a{color:var(--ink);text-decoration:none;margin-left:22px;font-size:16px;opacity:.8}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+#walk{height:260vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--sky)}
+#stage svg{width:100%;height:100%;display:block}
+.fog{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 58%,transparent 0%,color-mix(in srgb,var(--bg) 92%,transparent) 72%);}
+#title{position:absolute;left:0;right:0;bottom:10vh;text-align:center;padding:0 16px}
+#title h1{font-size:clamp(40px,8vw,84px);font-style:italic}
+#title p{margin:8px 0 0;color:var(--soft)}
+section{padding:clamp(64px,10vw,120px) clamp(16px,4vw,48px)}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:720px){.wrap{grid-template-columns:minmax(0,1fr)}}
+section h2{font-size:clamp(34px,5vw,52px);margin-bottom:16px}
+section p{max-width:34em;color:var(--soft);margin:0 0 12px}
+#ny{background:#0f1520;color:#e8ecf2}
+#ny p{color:#a9b4c6}
+.sky svg{width:100%;height:auto;display:block;border-radius:4px}
+footer{padding:48px 16px;text-align:center;color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:reduce){#walk{height:auto}#stage{position:relative}}
+</style>
+</head>
+<body>
+<nav><span>Alaric</span><span><a href="#garden">花園</a><a href="#ny">紐約</a></span></nav>
+
+<div id="walk">
+ <div id="stage">
+  <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-label="霧中的樹籬大道，盡頭是一棟紅磚莊園">
+   <defs>
+    <linearGradient id="lawnG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--lawn)" stop-opacity=".6"/><stop offset="1" stop-color="var(--lawn)"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+   </defs>
+   <rect width="1600" height="900" fill="var(--sky)"/>
+   <g id="house"></g>
+   <polygon points="0,900 1600,900 860,560 740,560" fill="url(#lawnG)"/>
+   <g id="hedges"></g>
+  </svg>
+  <div class="fog" id="fog"></div>
+  <div id="title"><h1>The Garden Walk</h1><p>往下滑，走進霧裡</p></div>
+ </div>
+</div>
+
+<section id="garden">
+ <div class="wrap">
+  <div><h2>霧裡的花園</h2>
+   <p>兩排高高的樹籬，一條直直的草坪，所有線都收到盡頭那棟紅磚房子。這是一點透視，也是我想走一次的地方。</p>
+   <p>有一天要在春天去，站在大道中間，看它本人。</p></div>
+  <div class="sky"><svg viewBox="0 0 400 300" aria-label="樹籬透視示意">
+   <rect width="400" height="300" fill="var(--sky)"/>
+   <polygon points="0,300 400,300 215,150 185,150" fill="var(--lawn)"/>
+   <polygon points="0,0 185,130 185,150 0,300" fill="var(--hedge)"/>
+   <polygon points="400,0 215,130 215,150 400,300" fill="var(--hedge2)"/>
+   <rect x="183" y="118" width="34" height="32" fill="var(--brick)"/>
+   <g stroke="var(--ink)" stroke-opacity=".25" stroke-dasharray="4 5"><line x1="0" y1="0" x2="200" y2="140"/><line x1="400" y1="0" x2="200" y2="140"/><line x1="0" y1="300" x2="200" y2="140"/><line x1="400" y1="300" x2="200" y2="140"/></g>
+   <circle cx="200" cy="140" r="3" fill="var(--ink)"/></svg></div>
+ </div>
+</section>
+
+<section id="ny">
+ <div class="wrap">
+  <div class="sky"><svg id="city" viewBox="0 0 400 260" aria-label="紐約夜景剪影"></svg></div>
+  <div><h2>New York, at night</h2>
+   <p>城市的另一面：燈一格一格亮起來，像在等一首歌開始。</p>
+   <p>花園是安靜的，紐約是吵的，兩個我都想要。</p></div>
+ </div>
+</section>
+
+<footer>Alaric Chou · 霧裡的小站</footer>
+
+<script>
+{
+const N='http://www.w3.org/2000/svg',el=(t,a)=>{const e=document.createElementNS(N,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const hedges=document.getElementById('hedges'),house=document.getElementById('house');
+// house at vanishing point
+house.append(el('rect',{x:700,y:470,width:200,height:95,fill:'var(--brick)'}),
+ el('polygon',{points:'690,472 910,472 880,440 720,440',fill:'#7a4a3a'}),
+ el('rect',{x:788,y:418,width:24,height:24,fill:'#7a4a3a'}));
+for(let i=0;i<6;i++)house.append(el('rect',{x:712+i*31,y:490,width:14,height:20,fill:'#eee',opacity:.8}),el('rect',{x:712+i*31,y:525,width:14,height:28,fill:'#eee',opacity:.8}));
+// hedge blocks on each side, converging to (800,560)
+const vx=800,vy=520,blocks=[];
+for(let i=0;i<9;i++){
+ const t0=i/9,t1=(i+.85)/9;
+ for(const side of[-1,1]){
+  const p=el('path',{fill:i%2?'var(--hedge)':'var(--hedge2)'});hedges.append(p);blocks.push({p,t0,t1,side});
+ }
+}
+const fog=document.getElementById('fog'),walk=document.getElementById('walk'),title=document.getElementById('title');
+function draw(z){
+ blocks.forEach(({p,t0,t1,side})=>{
+  const f=t=>{const d=Math.min(.999,t*(1-z*.55)+z*.0);return 1-d}; // perspective scale
+  const s0=f(t0)**1.6,s1=f(t1)**1.6;
+  const x0=vx+side*(60+900*s0),x1=vx+side*(60+900*s1);
+  const top0=vy-(80+700*s0),top1=vy-(80+700*s1),bot0=vy+40+(380*s0),bot1=vy+40+(380*s1);
+  const bump=side*12*s0;
+  p.setAttribute('d',`M${x0},${bot0} L${x0},${top0} Q${(x0+x1)/2+bump},${Math.min(top0,top1)-40*s0} ${x1},${top1} L${x1},${bot1} Z`);
+ });
+ const sc=1+z*.8;house.setAttribute('transform',`translate(${vx},${vy}) scale(${sc}) translate(${-vx},${-vy})`);
+ fog.style.opacity=String(1-z*.85);title.style.opacity=String(1-z*2.2);
+}
+const onScroll=()=>{const r=walk.getBoundingClientRect(),max=walk.offsetHeight-innerHeight;draw(Math.max(0,Math.min(1,-r.top/max)))};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+// city
+const city=document.getElementById('city');city.append(el('rect',{width:400,height:260,fill:'#0f1520'}));
+const lit=(x,y,w,h,p,sx=7,sy=10)=>{for(let yy=y+6;yy<y+h-4&&yy<250;yy+=sy)for(let xx=x+4;xx<x+w-4;xx+=sx)if(Math.random()<p)city.append(el('rect',{x:xx,y:yy,width:3,height:4,fill:'#f3d58a',opacity:.8}))};
+const blk='#1d2636';
+city.append(el('circle',{cx:362,cy:36,r:14,fill:'#e8e2c8',opacity:.85}));
+// background blocks
+[[0,60,32],[82,50,22],[138,95,30],[168,70,28],[252,85,32],[306,115,26],[334,70,32],[366,95,34]].forEach(([x,h,w])=>{const y=240-h;city.append(el('rect',{x,y,width:w,height:h+20,fill:'#161e2c'}));lit(x,y,w,h+20,.22)});
+// Twin Towers
+city.append(el('line',{x1:47,y1:70,x2:47,y2:40,stroke:blk,'stroke-width':2}));
+[[38,70],[60,78]].forEach(([x,y])=>{city.append(el('rect',{x,y,width:18,height:260-y,fill:blk}));lit(x,y,18,260-y,.3,5,8)});
+// One World Trade Center
+city.append(el('line',{x1:118,y1:72,x2:118,y2:26,stroke:blk,'stroke-width':1.5}));
+city.append(el('polygon',{points:'104,260 132,260 132,200 126,72 110,72 104,200',fill:blk}));lit(108,80,20,170,.3,5,8);
+// Empire State Building
+city.append(el('line',{x1:226,y1:62,x2:226,y2:36,stroke:blk,'stroke-width':1.5}));
+[[200,160,52,100],[207,115,38,45],[214,90,24,25],[219,76,14,14],[222,62,8,14]].forEach(([x,y,width,height])=>city.append(el('rect',{x,y,width,height,fill:blk})));
+city.append(el('rect',{x:214,y:90,width:24,height:25,fill:'#f3d58a',opacity:.18}));
+lit(200,160,52,100,.35);lit(207,115,38,45,.35);
+// 432 Park Avenue
+city.append(el('rect',{x:288,y:52,width:14,height:208,fill:blk}));
+for(let yy=58;yy<250;yy+=8)for(const xx of[290,296])if(Math.random()<.45)city.append(el('rect',{x:xx,y:yy,width:3,height:4,fill:'#f3d58a',opacity:.8}));
+}
+</script>
+</body>
+</html>
