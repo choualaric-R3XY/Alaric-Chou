@@ -31,6 +31,10 @@ section p{max-width:34em;color:var(--soft);margin:0 0 12px}
 #ny{background:#0f1520;color:#e8ecf2}
 #ny p{color:#a9b4c6}
 .sky svg{width:100%;height:auto;display:block;border-radius:4px}
+#frame{display:grid;place-items:center}
+.frame{position:relative;width:min(420px,78vw);aspect-ratio:4/5;padding:clamp(16px,3vw,26px);background:color-mix(in srgb,var(--soft) 38%,var(--bg));border-radius:2px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent),inset 0 0 18px color-mix(in srgb,var(--ink) 18%,transparent),0 40px 90px -40px color-mix(in srgb,var(--ink) 45%,transparent);filter:blur(.4px)}
+.frame>div{width:100%;height:100%;background:radial-gradient(ellipse at 50% 45%,var(--sky),color-mix(in srgb,var(--bg) 85%,var(--soft)));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 15%,transparent),inset 0 10px 30px -8px color-mix(in srgb,var(--ink) 30%,transparent)}
+.frame::after{content:"";position:absolute;inset:-12%;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 35%,color-mix(in srgb,var(--bg) 80%,transparent) 75%)}
 footer{padding:48px 16px;text-align:center;color:var(--soft);font-size:14px}
 @media(prefers-reduced-motion:reduce){#walk{height:auto}#stage{position:relative}}
 </style>
@@ -69,6 +73,10 @@ footer{padding:48px 16px;text-align:center;color:var(--soft);font-size:14px}
    <g stroke="var(--ink)" stroke-opacity=".25" stroke-dasharray="4 5"><line x1="0" y1="0" x2="200" y2="140"/><line x1="400" y1="0" x2="200" y2="140"/><line x1="0" y1="300" x2="200" y2="140"/><line x1="400" y1="300" x2="200" y2="140"/></g>
    <circle cx="200" cy="140" r="3" fill="var(--ink)"/></svg></div>
  </div>
+</section>
+
+<section id="frame">
+ <div class="frame" role="img" aria-label="一個空的畫框"><div></div></div>
 </section>
 
 <section id="ny">
